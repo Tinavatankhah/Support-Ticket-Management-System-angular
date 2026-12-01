@@ -1,0 +1,22 @@
+import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { ITicket } from '../models/ticket.model';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class HttpClientBase {
+  private _httpClient = inject(HttpClient);
+  getData(url: string) {
+    return this._httpClient.get(url);
+  }
+  addData(url: string, body: ITicket) {
+    return this._httpClient.post(url, body);
+  }
+  deleteData(url: string) {
+    return this._httpClient.delete(url);
+  }
+  updataData(url: string, body: ITicket) {
+    return this._httpClient.put(url, body);
+  }
+}

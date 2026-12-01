@@ -1,0 +1,54 @@
+<div>
+  <h2>ورود</h2>
+  <form #loginForm="ngForm" (ngSubmit)="login()">
+    <p-floatlabel variant="in">
+      <input
+        type="text"
+        pInputText
+        id="username"
+        [(ngModel)]="username"
+        name="username"
+        autocomplete="off"
+        required
+        minlength="5"
+        maxlength="10"
+      />
+      <label for="username">نام کاربری</label>
+    </p-floatlabel>
+    @if (loginForm.controls['username']?.touched) {
+      @if (loginForm.controls['username'].errors?.['required']) {
+        <p style="color: red; margin: -5px">وارد کردن نام کاربری اجباری است.</p>
+      }
+      @if (loginForm.controls['username'].errors?.['minlength']) {
+        <p style="color: red; margin: -5px">نام کاربری حداقل باید ۵ کاراکتر باشد.</p>
+      }
+    }
+    <p-floatlabel variant="in">
+      <input
+        type="password"
+        pInputText
+        id="password"
+        [(ngModel)]="password"
+        name="password"
+        autocomplete="off"
+        required
+        minlength="4"
+        maxlength="15"
+      />
+      <label for="password">رمز عبور</label>
+    </p-floatlabel>
+    @if (issuccessful() == false && loginForm.valid) {
+      <p style="color: red">نام کاربری یا رمزعبور اشتباه است.</p>
+    }
+    @if (loginForm.controls['password']?.touched) {
+      @if (loginForm.controls['password'].errors?.['requried']) {
+        <p style="color: red; margin: -5px">وارد کردن رمزعبور اجباری است.</p>
+      }
+
+      @if (loginForm.controls['password'].errors?.['minlength']) {
+        <p style="color: red; margin: -5px">رمز عبور حداقل باید ۴ کاراکتر باشد.</p>
+      }
+    }
+    <button type="submit" pButton label="ورود به حساب" [disabled]="loginForm.invalid"></button>
+  </form>
+</div>
