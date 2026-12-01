@@ -7,8 +7,8 @@ import { ITicket } from '../models/ticket.model';
 })
 export class HttpClientBase {
   private _httpClient = inject(HttpClient);
-  AllTickets=signal([]);
-  adllFilteredTicket=signal([])
+  AllTickets=signal<ITicket[]>([])
+  adllFilteredTicket=signal<ITicket[]>([])
   getData(url: string) {
     return this._httpClient.get(url);
   }

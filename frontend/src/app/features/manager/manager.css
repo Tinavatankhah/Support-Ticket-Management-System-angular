@@ -1,0 +1,19 @@
+.container {
+  background-color: gray;
+  margin: 20px auto;
+  background: #ebebeb;
+  border-radius: 19px;
+  min-height: 621px;
+  width:90%;
+  padding-bottom: 50px;
+}
+.nav {
+  display: flex;
+  font-size: 18px;
+  padding: 25px;
+  gap: 20px;
+}
+a {
+  text-decoration: none;
+  color: #4a2b00;
+}

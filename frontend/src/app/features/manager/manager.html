@@ -1,0 +1,8 @@
+<div class="container">
+  <div class="nav">
+    <a [routerLink]="['/']">خروج</a>
+    <a [routerLink]="['/dashboard']" [queryParams]="{role:'manager'}">صفحه اصلی</a>
+  </div>
+
+  <router-outlet></router-outlet>
+</div>
