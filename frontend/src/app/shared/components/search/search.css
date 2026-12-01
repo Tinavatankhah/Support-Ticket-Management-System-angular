@@ -1,0 +1,8 @@
+div{
+    display: flex;
+    gap:3px;
+    flex-direction: row-reverse;
+}
+svg{
+    width: 18px;
+}

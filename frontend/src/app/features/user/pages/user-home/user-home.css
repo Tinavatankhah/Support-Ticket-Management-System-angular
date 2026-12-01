@@ -1,0 +1,7 @@
+p-buttton{
+    margin: 0px 20px;
+}
+.container{
+    display:flex;
+    justify-content:space-between
+}

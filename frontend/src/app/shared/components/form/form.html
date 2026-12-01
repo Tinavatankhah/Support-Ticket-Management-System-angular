@@ -1,0 +1,17 @@
+<div style="width: 50%; margin: 10px auto">
+  <form [formGroup]="ticketForm" (submit)="onSubmit()">
+    <p>عنوان:</p>
+    <input formControlName="title" type="text" />
+    <p>توضیحات:</p>
+    <textarea formControlName="description"> </textarea>
+    <div class="slecet-container">
+      <p>اولویت:</p>
+      <select formControlName="priority">
+        <option value="ordinary">عادی</option>
+        <option value="urgent">فوری</option>
+      </select>
+    </div>
+
+    <button severity="secondary" type="submit" [disabled]="ticketForm.invalid">ثبت</button>
+  </form>
+</div>

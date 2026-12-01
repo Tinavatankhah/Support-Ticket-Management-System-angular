@@ -6,4 +6,6 @@ import { ITicket } from '../../../shared/models/ticket.model';
 })
 export class UserTicketService {
   tickets=signal<ITicket[]>([])
+  username=signal("")
+  filteredTickets=signal<ITicket[]>([])
 }

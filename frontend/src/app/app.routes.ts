@@ -4,6 +4,9 @@ import { NotFound } from './features/not-found/not-found';
 import { authGuard } from './guards/auth-guard';
 import { User } from './features/user/user';
 import { UserHome } from './features/user/pages/user-home/user-home';
+import { Form } from './shared/components/form/form';
+import { AddTicket } from './features/user/pages/add-ticket/add-ticket';
+import { EditTicket } from './features/user/pages/edit-ticket/edit-ticket';
 
 export const routes: Routes = [
   {
@@ -11,16 +14,25 @@ export const routes: Routes = [
     component: Login,
   },
   {
-    path: 'user/:username',
-    component: NotFound,
-    canActivate: [authGuard],
-  },
-  {
     path: 'dashboard',
-    component: NotFound,
+    canActivate: [authGuard],
+    children: [
+      {
+        path: '',
+        component: UserHome,
+      },
+      {
+        path: 'addResponse',
+        component: NotFound,
+      },
+      {
+        path: 'editTicket',
+        component: NotFound,
+      },
+    ],
   },
   {
-    path: 'idk',
+    path: 'user/:username',
     component: User,
     children: [
       {
@@ -29,12 +41,17 @@ export const routes: Routes = [
       },
       {
         path: 'addTicket',
-        component: NotFound,
-      },{
-        path:'editTicket',
-        component:NotFound
-      }
+        component: AddTicket,
+      },
+      {
+        path: 'editTicket/:id',
+        component: EditTicket,
+      },
     ],
+  },
+  {
+    path: 'idk',
+    component: Form,
   },
   {
     path: '**',

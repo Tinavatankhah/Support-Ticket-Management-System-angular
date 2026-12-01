@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { ITicket } from '../models/ticket.model';
 
 @Injectable({
@@ -7,6 +7,8 @@ import { ITicket } from '../models/ticket.model';
 })
 export class HttpClientBase {
   private _httpClient = inject(HttpClient);
+  AllTickets=signal([]);
+  adllFilteredTicket=signal([])
   getData(url: string) {
     return this._httpClient.get(url);
   }

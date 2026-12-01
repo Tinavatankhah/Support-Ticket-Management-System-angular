@@ -3,8 +3,9 @@
   margin: 20px auto;
   background: #e3f2fd;
   border-radius: 19px;
-  height: 621px;
+  min-height: 621px;
   width:90%;
+  padding-bottom: 50px;
 }
 .nav {
   display: flex;
