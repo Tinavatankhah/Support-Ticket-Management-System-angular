@@ -20,10 +20,10 @@ private _userTicketService=inject(UserTicketService)
   username = this._userTicketService.username();
   role = this.activatedRoute.snapshot.queryParamMap.get('role');
   allTickets =
-    this.username != null ? inject(UserTicketService).tickets : this._httpClientBase.AllTickets;
+    this.role == null ? inject(UserTicketService).tickets : this._httpClientBase.AllTickets;
 
   filteredTicket =
-    this.username != null
+    this.role == null
       ?this._userTicketService.filteredTickets
       : this._httpClientBase.adllFilteredTicket;
   onDelete() {

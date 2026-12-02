@@ -12,7 +12,7 @@ import { ShowTicket } from '../../components/show-ticket/show-ticket';
   templateUrl: './response.html',
   styleUrl: './response.css',
 })
-export class Response implements OnInit{
+export class Response implements OnInit {
   fb = inject(FormBuilder);
   location = inject(Location);
   private _htttpclientbase = inject(HttpClientBase);
@@ -26,12 +26,19 @@ export class Response implements OnInit{
 
   oldData = this._htttpclientbase.AllTickets().filter((t) => t.id == this.id);
   newData = signal<ITicket>(this.oldData[0]);
-ngOnInit(): void {
-      this.responseForm.patchValue({
-      title: this.oldData[0]?.title,
-      description: this?.oldData[0]?.description,
-      status:this?.oldData[0]?.status ? this?.oldData[0]?.status : 'in_progress',})}
-
+  ngOnInit(): void {
+    this.responseForm.patchValue({
+      title: this.oldData[0]?.response?.title,
+      description: this?.oldData[0]?.response?.description,
+      status: this?.oldData[0]?.status=='closed' ? this?.oldData[0]?.status : 'in_progress',
+    });
+  }
+// onStatus(){
+//         if ((this.responseForm.value.status = 'closed')) {
+//         this.responseForm.controls['title'].setValidators([Validators.required]);
+//         this.responseForm.controls['description'].setValidators([Validators.required]);
+//       }
+// }
   ondescChange() {
     if (this.responseForm.value.title == '') {
       this.responseForm.get('title')?.setValue('');
@@ -46,6 +53,18 @@ ngOnInit(): void {
     }
   }
   onSubmit() {
+    if (this.responseForm.value.status == 'in_progress') {
+      if (
+        this.responseForm.value.description == '' &&
+        this.responseForm.value.title == '' &&
+        this.oldData[0].response
+      )
+        this.newData.set({
+          ...this.oldData[0],
+          response: { ...this.oldData[0]?.response, title: '', description: '' },
+          status: this.responseForm.value.status,
+        });
+    }
     if (this.responseForm.value.title && this.responseForm.value.description) {
       this.newData.set({
         ...this.oldData[0],
@@ -59,11 +78,8 @@ ngOnInit(): void {
         },
       });
     }
-    if (this.responseForm.value.status) {
-      if (this.responseForm.value.description == '' && this.responseForm.value.title == '')
-        this.newData.set({ ...this.oldData[0], status: this.responseForm.value.status });
-    }
 
+    console.log(this.newData());
     this._htttpclientbase
       .updataData(`http://127.0.0.1:8000/tickets/${this.id}`, this.newData())
       .subscribe((data: any) => {
@@ -76,7 +92,7 @@ ngOnInit(): void {
             tickets.map((t) => (t.id == this.id ? data : t)),
           );
         }
+        this.location.back();
       });
-    this.location.back();
   }
 }
