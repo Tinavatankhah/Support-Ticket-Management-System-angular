@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Manager } from './manager';
+import { Hide } from './hide';
 
-describe('Manager', () => {
-  let component: Manager;
-  let fixture: ComponentFixture<Manager>;
+describe('Hide', () => {
+  let component: Hide;
+  let fixture: ComponentFixture<Hide>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Manager],
+      imports: [Hide],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Manager);
+    fixture = TestBed.createComponent(Hide);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

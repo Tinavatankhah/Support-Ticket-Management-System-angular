@@ -1,20 +1,30 @@
 <div>
   <p-buttongroup>
-    @if (role === 'manager' || username != null) {
-      <p-button
-        label="ویرایش"
-        [disabled]="username != null && ticket.status !== 'open'"
-        [routerLink]="[`${username ? '/user' : '/dashboard'}`,username!=null ? username:{},'editTicket', ticket.id]"
-        [queryParams]="username ? {} : { role: 'manager' }"
-      />
+    @if (role === 'manager' || role==null) {
       <p-button
         (click)="onDelete()"
-       
+        [disabled]="role == null && ticket.status !== 'open'"
         label="حذف"
+      />
+      <p-button
+        label="ویرایش"
+        [disabled]="role == null && ticket.status !== 'open'"
+        [routerLink]="[
+          `${role == null ? '/user' : '/dashboard'}`,
+          role == null ? username : {},
+          'editTicket',
+          ticket.id,
+        ]"
+        [queryParams]="role == null ? {} : { role: 'manager' }"
       />
     }
     @if (role === 'agent' || role === 'manager') {
-      <p-button label="پاسخ" />
+      <p-button
+        label="پاسخ"
+        [routerLink]="['/dashboard', 'response', ticket.id]"
+        [disabled]="ticket.response && role == 'agent' ? true : false"
+        [queryParams]="{ role: role }"
+      />
     }
   </p-buttongroup>
 </div>

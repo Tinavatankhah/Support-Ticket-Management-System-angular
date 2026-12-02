@@ -4,12 +4,13 @@ import { NotFound } from './features/not-found/not-found';
 import { authGuard } from './guards/auth-guard';
 import { User } from './features/user/user';
 import { UserHome } from './features/user/pages/user-home/user-home';
-import { Form } from './shared/components/form/form';
 import { AddTicket } from './features/user/pages/add-ticket/add-ticket';
 import { EditTicket } from './features/user/pages/edit-ticket/edit-ticket';
-import { Manager } from './features/manager/manager';
 import { Dashboard } from './features/dashboard/dashboard';
 import { Home } from './features/dashboard/components/home/home';
+import { Response } from './features/dashboard/pages/response/response';
+import { Display } from './features/dashboard/pages/display/display';
+import { Unread } from './features/user/pages/unread/unread';
 
 export const routes: Routes = [
   {
@@ -19,19 +20,23 @@ export const routes: Routes = [
   {
     path: 'dashboard',
     canActivate: [authGuard],
-    component:Dashboard,
+    component: Dashboard,
     children: [
       {
         path: '',
         component: Home,
       },
       {
-        path: 'addResponse',
-        component: NotFound,
+        path: 'response/:id',
+        component: Response,
       },
       {
         path: 'editTicket/:id',
-        component: EditTicket,
+        component: Response,
+      },
+      {
+        path: 'display/:id',
+        component: Display,
       },
     ],
   },
@@ -51,6 +56,13 @@ export const routes: Routes = [
         path: 'editTicket/:id',
         component: EditTicket,
       },
+      {
+        path: 'display/:id',
+        component: Display,
+      },{
+        path:'unread',
+        component:Unread
+      }
     ],
   },
   {

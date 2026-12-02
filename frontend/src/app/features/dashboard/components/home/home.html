@@ -1,1 +1,6 @@
+
+<app-search></app-search>
 <app-ticket-management [tickets]="filteredData()"></app-ticket-management>
+@if(role=='agent'){
+  <app-hide></app-hide>  
+}

@@ -4,6 +4,10 @@ table {
   border-collapse: collapse;
   padding: 20px;
 }
+a {
+  text-decoration: none;
+  color:black
+}
 th {
   background: #6ee7b7;
   padding: 20px;

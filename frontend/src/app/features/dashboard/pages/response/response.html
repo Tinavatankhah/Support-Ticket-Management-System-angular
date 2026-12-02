@@ -1,0 +1,24 @@
+<div>
+  <h2>تیکت کد {{ oldData[0].id }}</h2>
+  <div class="container">
+    <app-show-ticket [ticket]="oldData[0]"></app-show-ticket>
+    <hr style="width: 70%;color: #3e3e3e;">
+    <div style="width: 50%; margin: 10px auto">
+      <form [formGroup]="responseForm" (submit)="onSubmit()">
+        <p>عنوان پاسخ:</p>
+        <input formControlName="title" type="text" (click)="ontitleChange()" />
+        <p>توضیحات پاسخ :</p>
+        <textarea formControlName="description" (click)="ondescChange()"> </textarea>
+        <div class="slecet-container">
+          <p>وضعیت:</p>
+          <select formControlName="status">
+            <option value="open">باز</option>
+            <option value="in_progress">در حال بررسی</option>
+            <option value="closed">بسته شده</option>
+          </select>
+        </div>
+        <button severity="secondary" type="submit" [disabled]="responseForm.invalid">ثبت</button>
+      </form>
+    </div>
+  </div>
+</div>

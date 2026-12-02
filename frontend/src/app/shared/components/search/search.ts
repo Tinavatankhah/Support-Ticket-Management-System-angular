@@ -6,6 +6,7 @@ import { InputTextModule } from 'primeng/inputtext';
 import { HttpClientBase } from '../../services/http-client-base';
 import { UserTicketService } from '../../../features/user/services/user-ticket-service';
 import { Button } from 'primeng/button';
+import { ActivatedRoute } from '@angular/router';
 @Component({
   selector: 'app-search',
   imports: [IconFieldModule, InputTextModule, FormsModule, Button],
@@ -15,10 +16,12 @@ import { Button } from 'primeng/button';
 export class Search {
   userTicketService = inject(UserTicketService);
   _httpclientbase = inject(HttpClientBase);
-  Tickets = this.userTicketService
+  activatedRoute=inject(ActivatedRoute)
+  role=this.activatedRoute.snapshot.queryParamMap.get('role');
+  Tickets = this.role ==null
     ? this.userTicketService.tickets
     : this._httpclientbase.AllTickets;
-  filteredTickets = this.userTicketService.filteredTickets
+  filteredTickets = this.role ==null
     ? this.userTicketService.filteredTickets
     : this._httpclientbase.adllFilteredTicket;
 

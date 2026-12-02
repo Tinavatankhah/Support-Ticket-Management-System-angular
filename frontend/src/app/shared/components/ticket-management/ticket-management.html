@@ -10,12 +10,35 @@
     <th>عملیات</th>
   </tr>
   @for (ticket of tickets; track ticket.id; let index = $index) {
+    @if(ticket.isShown==true){
     <tr>
       <td>{{ index + 1 }}</td>
-      <td>{{ ticket.title }}</td>
+      <td><a [routerLink]="[
+          `${role==null ? '/user' : '/dashboard'}`,
+          role == null ? username : {},
+          'display',
+          ticket.id,
+        ]" [queryParams]="{role:role}">{{ ticket.title }}</a></td>
       <td>{{ ticket.senderUsername }}</td>
-      <td>{{ ticket.status }}</td>
-      <td>{{ ticket.priority }}</td>
+      <td>
+        @switch (ticket.status) {
+          @case ('closed') {
+            بسته شده
+          }
+          @case ('open') {
+            باز
+          }
+          @default {
+            درحال بررسی
+          }
+        }
+      </td>
+      @if (ticket.priority == 'urgent') {
+        <td style="color: red">فوری</td>
+      } @else {
+        <td>عادی</td>
+      }
+
       <td style="direction: ltr">{{ ticket.date | date: 'yy/M/dd - h:mm a' }}</td>
 
       @if (ticket.response?.date) {
@@ -28,5 +51,7 @@
 
       <td><app-buttons [ticket]="ticket"></app-buttons></td>
     </tr>
+    }
+
   }
 </table>

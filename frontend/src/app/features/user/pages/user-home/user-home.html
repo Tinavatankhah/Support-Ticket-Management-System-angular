@@ -4,6 +4,7 @@
       <p-button [routerLink]="['/user', username, 'addTicket']" label="ثبت درخواست جدید"></p-button>
       <span style="margin: 0px 20px"></span>
       <p-button
+      [routerLink]="['/user', username, 'unread']"
         label=" پاسخ های خوانده نشده "
         [badge]="totalUnseenResponse().toString()"
         styleClass="m-0"

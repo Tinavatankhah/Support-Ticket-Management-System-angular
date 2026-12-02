@@ -14,17 +14,17 @@ import { UserTicketService } from '../../../features/user/services/user-ticket-s
 })
 export class Buttons {
   @Input() ticket!: ITicket;
-
+private _userTicketService=inject(UserTicketService)
   activatedRoute = inject(ActivatedRoute);
   private _httpClientBase = inject(HttpClientBase);
-  username = this.activatedRoute.snapshot.paramMap.get('username');
+  username = this._userTicketService.username();
   role = this.activatedRoute.snapshot.queryParamMap.get('role');
   allTickets =
     this.username != null ? inject(UserTicketService).tickets : this._httpClientBase.AllTickets;
 
   filteredTicket =
     this.username != null
-      ? inject(UserTicketService).filteredTickets
+      ?this._userTicketService.filteredTickets
       : this._httpClientBase.adllFilteredTicket;
   onDelete() {
     this._httpClientBase
