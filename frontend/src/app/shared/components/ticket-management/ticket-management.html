@@ -39,11 +39,11 @@
         <td>عادی</td>
       }
 
-      <td style="direction: ltr">{{ ticket.date | date: 'yy/M/dd - h:mm a' }}</td>
+      <td style="direction: ltr">{{ ticket.date | date: 'yy/M/dd - 	H:mm ' }}</td>
 
       @if (ticket.response?.date) {
         <td style="direction: ltr">
-          {{ ticket.response?.date | date: 'yy/M/dd - h:mm a' }}
+          {{ ticket.response?.date | date: 'yy/M/dd - 	H:mm' }}
         </td>
       } @else {
         <td>پاسخ داده نشده</td>

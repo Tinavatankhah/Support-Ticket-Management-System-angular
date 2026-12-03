@@ -35,6 +35,10 @@ export class Response implements OnInit {
         status: this?.oldData[0]?.status,
       });
     }
+    if ((this.responseForm.value.status = 'closed')) {
+      this.responseForm.controls['title'].setValidators([Validators.required]);
+      this.responseForm.controls['description'].setValidators([Validators.required]);
+    }
   }
   onStatus() {
     if ((this.responseForm.value.status = 'closed')) {
@@ -58,9 +62,10 @@ export class Response implements OnInit {
 
   onSubmit() {
     if (this.responseForm.value.status == 'open' && this.oldData[0].response) {
-      console.log("hello")
+      console.log('hello');
       this.newData.set({
         ...this.oldData[0],
+        response: undefined,
         status: this.responseForm.value.status,
       });
     }

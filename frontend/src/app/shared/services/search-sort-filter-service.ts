@@ -23,19 +23,62 @@ export class SearchSortFilterService {
     });
     switch (this.selectedSort()) {
       case 'SendDate':
-        filtered().sort((a: any, b: any) => {
+        filtered().sort((a: ITicket, b: ITicket) => {
           return this.selectedOrder() === 'asc'
             ? Number(a?.date) - Number(b?.date)
             : Number(b?.date) - Number(a?.date);
         });
         break;
       case 'closedDate':
-        filtered().sort((a: any, b: any) => {
-          return this.selectedOrder() === 'asc'
-            ? Number(a?.response.date) - Number(b?.response.date)
-            : Number(b?.response.date) - Number(a?.response.date);
+        filtered().sort((a: ITicket, b: ITicket) => {
+          if (a === b) {
+            return 0;
+          }
+          if (
+            a.response === undefined ||
+            a.response == null ||
+            b.response === undefined ||
+            b.response == null
+          ) {
+            return -1;
+          }
+
+          if (this?.selectedOrder() == 'asc') {
+            return Number(a?.response.date) - Number(b?.response.date);
+          }
+          if (this?.selectedOrder() == 'dsce') {
+            return Number(a?.response.date) - Number(b?.response.date);
+          }
+          return 0;
         });
-        console.log(filtered);
+
+        break;
+      case 'priority':
+        filtered()
+          .sort((a: ITicket, b: ITicket) => {
+            if (a.priority === 'urgent' && b.priority !== 'urgent') return -1;
+
+            if (a.priority == 'ordinary' && b.priority !== 'ordinary') return 1;
+
+            return 0;
+          })
+          .sort((a: ITicket, b: ITicket) => {
+            if (this.selectedOrder() === 'asc') {
+              if (a.priority == 'urgent' && b.priority == 'urgent')
+                return Number(a?.date) - Number(b?.date);
+              else if (a.priority == 'ordinary' && b.priority == 'ordinary')
+                return Number(a?.date) - Number(b?.date);
+            } else {
+              if (this.selectedOrder() === 'dsce') {
+                if (a.priority == 'urgent' && b.priority == 'urgent')
+                  return Number(b?.date) - Number(a?.date);
+                else if (a.priority == 'ordinary' && b.priority == 'ordinary')
+                  return Number(b?.date) - Number(a?.date);
+              }
+            }
+            return 0;
+          });
+
         break;
       default:
         true;

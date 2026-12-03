@@ -2,14 +2,13 @@
   <p>مرتب سازی:</p>
   <select [(ngModel)]="selectedSort" (change)="sort()">
     <option value="">پیش فرض</option>
-    <option value="SendDate">براساس تاریخ تیکت</option>
-    <option value="closedDate">براساس تاریخ پاسخ </option>
-    <!-- <option value="name">براساس نام</option> -->
+    <option value="SendDate">براساس تاریخ ارسال تیکت</option>
+    <option value="closedDate">براساس تاریخ پاسخ به تیکت</option>
+    <option value="priority">اهمیت</option>
   </select>
   <p>ترتیب:</p>
   <select [(ngModel)]="selectedOrder" (change)="sort()">
-    <option value="desc">نزولی</option>
-    <option value="asc">صعودی</option>
+    <option value="desc">جدیدترین</option>
+    <option value="asc">قدیمی ترین</option>
   </select>
-  <button (click)="sort()">ok</button>
 </div>

@@ -16,8 +16,7 @@ export class Sort {
   _httpclientbase = inject(HttpClientBase);
   activatedRoute = inject(ActivatedRoute);
   searchSortService = inject(SearchSortFilterService);
-  selectedStatus = this.searchSortService.selectedStatus;
-  selectedPrioriy = this.searchSortService.selectedPrioriy;
+
   role = this.activatedRoute.snapshot.queryParamMap.get('role');
   Tickets = this.role == null ? this.userTicketService.tickets : this._httpclientbase.AllTickets;
   filteredTickets =
