@@ -1,0 +1,13 @@
+.container-filtering {
+  margin: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 30px;
+}
+.container {
+  display: flex;
+  justify-content: center;
+
+  gap: 30px;
+}

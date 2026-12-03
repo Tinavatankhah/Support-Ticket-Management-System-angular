@@ -5,9 +5,12 @@ import { HttpClientBase } from '../../../../shared/services/http-client-base';
 import { UserTicketService } from '../../services/user-ticket-service';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Search } from '../../../../shared/components/search/search';
+import { Filter } from '../../../../shared/components/filter/filter';
+import { ShowTicket } from '../../../dashboard/components/show-ticket/show-ticket';
+import { SearchSortFilter } from '../../../../shared/components/search-sort-filter/search-sort-filter';
 @Component({
   selector: 'app-user-home',
-  imports: [ButtonModule, TicketManagement, RouterLink, Search],
+  imports: [ButtonModule, TicketManagement, RouterLink, Search, Filter, ShowTicket, SearchSortFilter],
   templateUrl: './user-home.html',
   styleUrl: './user-home.css',
 })

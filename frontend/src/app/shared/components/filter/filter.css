@@ -1,0 +1,19 @@
+.container {
+  display: flex;
+  gap: 30px;
+}
+select {
+  display: block;
+  padding: 10px 6px;
+  margin: 20px auto;
+  border: 2px solid #eae9e9;
+  outline: none;
+  border-radius: 12px;
+}
+.slecet-container {
+  margin: 1px auto;
+  justify-content: flex-end;
+  display: flex;
+  gap: 2px;
+  align-items: baseline;
+}

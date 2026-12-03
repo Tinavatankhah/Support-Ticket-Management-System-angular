@@ -1,6 +1,26 @@
+<app-search-sort-filter></app-search-sort-filter>
+@if (role == 'manager') {
+  <div class="container">
+    <div class="card">
+      <p>تیکت های بسته شده</p>
+      <p>{{ closed }}</p>
+    </div>
+    <div class="card">
+      <p>تیکت های درحال بررسی</p>
+      <p>
+        {{ in_progress }}
+      </p>
+    </div>
+    <div class="card">
+      <p>تیکت های باز</p>
 
-<app-search></app-search>
+      <p>
+        {{ open }}
+      </p>
+    </div>
+  </div>
+}
 <app-ticket-management [tickets]="filteredData()"></app-ticket-management>
-@if(role=='agent'){
-  <app-hide></app-hide>  
+@if (role == 'agent') {
+  <app-hide></app-hide>
 }

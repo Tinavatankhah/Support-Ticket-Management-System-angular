@@ -1,0 +1,19 @@
+<div class="container">
+  <div class="slecet-container">
+    <p>اولویت:</p>
+    <select [(ngModel)]="selectedPrioriy" (change)="filter()">
+      <option value="">همه</option>
+      <option value="ordinary">عادی</option>
+      <option value="urgent">فوری</option>
+    </select>
+  </div>
+  <div class="slecet-container">
+    <p>وضعیت:</p>
+    <select [(ngModel)]="selectedStatus" (change)="filter()">
+      <option value="">همه</option>
+      <option value="open">باز</option>
+      <option value="in_progress">درحال بررسی</option>
+      <option value="closed">بسته شده</option>
+    </select>
+  </div>
+</div>

@@ -8,8 +8,8 @@ form {
   justify-content: center;
   margin: 10px auto;
 }
-h2{
-    text-align: center;
+h2 {
+  text-align: center;
 }
 input,
 textarea,
@@ -43,16 +43,19 @@ select {
   gap: 2px;
   align-items: baseline;
 }
-button {
-  display: block;
+p-button {
+  display: flex;
+  justify-content: center;
   padding: 15px 6px;
-  width: 30%;
   margin: 30px auto;
-  border: 2px solid #eae9e9;
-  background: #ffffff;
-  outline: none;
   border-radius: 12px;
-  cursor: pointer;
+}
+.p-btn {
+  font-size: 20px;
+  height: 33px;
+  padding: 0px auto;
+  width: 140px;
+  text-align: center;
 }
 /* .container{
     display: flex;

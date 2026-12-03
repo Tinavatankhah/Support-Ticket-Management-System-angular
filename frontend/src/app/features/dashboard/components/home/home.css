@@ -1,0 +1,19 @@
+.container-filtering{
+    margin: 20px;
+    display: flex;
+    justify-content: space-between;
+    gap:30px
+}
+.container{
+    display: flex;
+    justify-content: center;
+    gap:30px
+}
+.card{
+    display:flex;
+    background: white;
+    border-radius: 8px;
+    padding:5px 15px;
+    justify-content: space-around;
+    gap:20px;
+}

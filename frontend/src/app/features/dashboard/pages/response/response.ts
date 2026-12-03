@@ -5,10 +5,11 @@ import { ActivatedRoute } from '@angular/router';
 import { ITicket } from '../../../../shared/models/ticket.model';
 import { Location } from '@angular/common';
 import { ShowTicket } from '../../components/show-ticket/show-ticket';
+import { Button } from 'primeng/button';
 
 @Component({
   selector: 'app-response',
-  imports: [ReactiveFormsModule, ShowTicket],
+  imports: [ReactiveFormsModule, ShowTicket, Button],
   templateUrl: './response.html',
   styleUrl: './response.css',
 })
@@ -27,18 +28,20 @@ export class Response implements OnInit {
   oldData = this._htttpclientbase.AllTickets().filter((t) => t.id == this.id);
   newData = signal<ITicket>(this.oldData[0]);
   ngOnInit(): void {
-    this.responseForm.patchValue({
-      title: this.oldData[0]?.response?.title,
-      description: this?.oldData[0]?.response?.description,
-      status: this?.oldData[0]?.status=='closed' ? this?.oldData[0]?.status : 'in_progress',
-    });
+    if (this.oldData[0]?.response) {
+      this.responseForm.patchValue({
+        title: this.oldData[0]?.response?.title,
+        description: this?.oldData[0]?.response?.description,
+        status: this?.oldData[0]?.status,
+      });
+    }
   }
-// onStatus(){
-//         if ((this.responseForm.value.status = 'closed')) {
-//         this.responseForm.controls['title'].setValidators([Validators.required]);
-//         this.responseForm.controls['description'].setValidators([Validators.required]);
-//       }
-// }
+  onStatus() {
+    if ((this.responseForm.value.status = 'closed')) {
+      this.responseForm.controls['title'].setValidators([Validators.required]);
+      this.responseForm.controls['description'].setValidators([Validators.required]);
+    }
+  }
   ondescChange() {
     if (this.responseForm.value.title == '') {
       this.responseForm.get('title')?.setValue('');
@@ -52,7 +55,15 @@ export class Response implements OnInit {
       this.responseForm.controls['description'].setValidators([Validators.required]);
     }
   }
+
   onSubmit() {
+    if (this.responseForm.value.status == 'open' && this.oldData[0].response) {
+      console.log("hello")
+      this.newData.set({
+        ...this.oldData[0],
+        status: this.responseForm.value.status,
+      });
+    }
     if (this.responseForm.value.status == 'in_progress') {
       if (
         this.responseForm.value.description == '' &&

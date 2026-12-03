@@ -1,5 +1,5 @@
 <div>
-  <h2>تیکت کد {{ oldData[0].id }}</h2>
+  <h2>تیکت کد {{ oldData[0]?.id }}</h2>
   <div class="container">
     <app-show-ticket [ticket]="oldData[0]"></app-show-ticket>
     <hr style="width: 70%; color: #3e3e3e" />
@@ -11,14 +11,17 @@
         <textarea formControlName="description" (click)="ondescChange()"> </textarea>
         <div class="slecet-container">
           <p>وضعیت:</p>
-          <select formControlName="status" >
+          <select formControlName="status">
             <option value="open">باز</option>
             <option value="in_progress">در حال بررسی</option>
             <option value="closed">بسته شده</option>
           </select>
         </div>
-        <button severity="secondary" type="submit" [disabled]="responseForm.invalid">ثبت</button>
+        <p-button type="submit" [disabled]="responseForm.invalid"
+          ><p class="p-btn">ثبت</p></p-button
+        >
       </form>
     </div>
   </div>
 </div>
+

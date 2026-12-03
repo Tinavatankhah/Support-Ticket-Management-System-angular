@@ -1,0 +1,15 @@
+<div class="slecet-container">
+  <p>مرتب سازی:</p>
+  <select [(ngModel)]="selectedSort" (change)="sort()">
+    <option value="">پیش فرض</option>
+    <option value="SendDate">براساس تاریخ تیکت</option>
+    <option value="closedDate">براساس تاریخ پاسخ </option>
+    <!-- <option value="name">براساس نام</option> -->
+  </select>
+  <p>ترتیب:</p>
+  <select [(ngModel)]="selectedOrder" (change)="sort()">
+    <option value="desc">نزولی</option>
+    <option value="asc">صعودی</option>
+  </select>
+  <button (click)="sort()">ok</button>
+</div>

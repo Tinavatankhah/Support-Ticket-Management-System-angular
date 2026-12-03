@@ -4,14 +4,15 @@
       <p-button [routerLink]="['/user', username, 'addTicket']" label="ثبت درخواست جدید"></p-button>
       <span style="margin: 0px 20px"></span>
       <p-button
-      [routerLink]="['/user', username, 'unread']"
+        [routerLink]="['/user', username, 'unread']"
         label=" پاسخ های خوانده نشده "
         [badge]="totalUnseenResponse().toString()"
         styleClass="m-0"
       />
     </div>
- <div style="margin: 0px 30px"><app-search></app-search></div>   
   </div>
+
+  <app-search-sort-filter></app-search-sort-filter>
 
   <app-ticket-management [tickets]="userTicketService.filteredTickets()"></app-ticket-management>
 </div>

@@ -1,28 +1,30 @@
 <div>
   <p-buttongroup>
-    @if (role === 'manager' || role==null) {
+    @if (role === 'manager' || role == null) {
       <p-button
         (click)="onDelete()"
         [disabled]="role == null && ticket.status !== 'open'"
         label="حذف"
       />
-      <p-button
-        label="ویرایش"
-        [disabled]="role == null && ticket.status !== 'open'"
-        [routerLink]="[
-          `${role == null ? '/user' : '/dashboard'}`,
-          role == null ? username : {},
-          'editTicket',
-          ticket.id,
-        ]"
-        [queryParams]="role == null ? {} : { role: 'manager' }"
-      />
+      @if ((role === 'manager' && ticket.response && ticket.status == 'closed') || role == null ) {
+        <p-button
+          label="ویرایش"
+          [disabled]="role == null && ticket.status !== 'open'"
+          [routerLink]="[
+            `${role == null ? '/user' : '/dashboard'}`,
+            role == null ? username : {},
+            'editTicket',
+            ticket.id,
+          ]"
+          [queryParams]="role == null ? {} : { role: 'manager' }"
+        />
+      }
     }
-    @if (role === 'agent' || role === 'manager') {
+    @if (role === 'agent' || (role === 'manager' && ticket.status != 'closed')) {
       <p-button
         label="پاسخ"
         [routerLink]="['/dashboard', 'response', ticket.id]"
-        [disabled]="ticket.response && role == 'agent' ? true : false"
+        [disabled]="ticket.response && role == 'agent' && ticket.status == 'closed'? true : false"
         [queryParams]="{ role: role }"
       />
     }
