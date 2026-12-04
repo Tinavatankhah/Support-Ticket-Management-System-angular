@@ -41,22 +41,17 @@ export class SearchSortFilterService {
           if (a === b) {
             return 0;
           }
-          if (
-            a.response === undefined ||
-            a.response == null ||
-            b.response === undefined ||
-            b.response == null
-          ) {
+          if (a.response === undefined || a.response == null) {
+            return 1;
+          }
+          if (b.response === undefined || b.response == null) {
             return -1;
           }
 
           if (this?.selectedOrder() == 'asc') {
             return Number(a?.response.date) - Number(b?.response.date);
           }
-          if (this?.selectedOrder() == 'dsce') {
-            return Number(a?.response.date) - Number(b?.response.date);
-          }
-          return 0;
+          return Number(b?.response.date) - Number(a?.response.date);
         });
 
         break;
