@@ -10,14 +10,21 @@ export class SearchSortFilterService {
   selectedPrioriy = signal<string>('');
   selectedSort = signal<string>('');
   selectedOrder = signal<string>('desc');
+  role = signal<string | null>(null);
+
   filter(tickets: any, filtered: any) {
     filtered.update(() => {
       return tickets().filter((t: ITicket) => {
         return (
           (this.selectedStatus() == '' ? true : t.status == this.selectedStatus()) &&
           (this.selectedPrioriy() == '' ? true : t.priority == this.selectedPrioriy()) &&
-          (this.searchInput() == '' ? true : t.title.includes(this.searchInput())) &&
-          (this.searchInput() == '' ? true : t.title.includes(this.searchInput()))
+          (this.role() !== null
+            ? (this.searchInput() == '' ? true : t.title.includes(this.searchInput())) ||
+              (this.searchInput() == '' ? true : t.senderFullName.includes(this.searchInput())) ||
+              (this.searchInput() == '' ? true : t.senderUsername.includes(this.searchInput()))
+            : this.searchInput() == ''
+              ? true
+              : t.title.includes(this.searchInput()))
         );
       });
     });

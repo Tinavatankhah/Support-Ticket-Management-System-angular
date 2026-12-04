@@ -28,6 +28,7 @@ export class Search {
 
   searchInput = this._searchSortService.searchInput;
   search() {
+    this._searchSortService.role.set(this.role)
     this._searchSortService.filter(this.Tickets, this.filteredTickets);
   }
 }

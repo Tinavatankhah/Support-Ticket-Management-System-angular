@@ -17,15 +17,15 @@ export class Form implements OnInit {
   fb = inject(FormBuilder);
 
   ticketForm = this.fb.group({
-    title: ['', [Validators.required]],
-    description: ['', [Validators.required]],
+    title: ['', [Validators.required, Validators.maxLength(20),Validators.minLength(4)]],
+    description: ['', [Validators.required, Validators.minLength(10),Validators.maxLength(200)]],
     priority: [''],
   });
   ngOnInit(): void {
     this.ticketForm.patchValue({
       title: this.oldValue?.title,
       description: this?.oldValue?.description,
-      priority:this?.oldValue?.priority ? this?.oldValue?.priority : 'ordinary',
+      priority: this?.oldValue?.priority ? this?.oldValue?.priority : 'ordinary',
     });
   }
   onSubmit() {

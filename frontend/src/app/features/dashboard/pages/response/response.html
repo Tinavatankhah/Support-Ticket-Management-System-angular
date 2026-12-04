@@ -6,12 +6,34 @@
     <div style="width: 50%; margin: 10px auto">
       <form [formGroup]="responseForm" (submit)="onSubmit()">
         <p>عنوان پاسخ:</p>
-        <input formControlName="title" type="text" (click)="ontitleChange()" />
+        <input formControlName="title" type="text" (click)="ontitleChange()" maxlength="21" />
+        @if (responseForm.controls['title'].touched) {
+          @if (responseForm.controls['title'].errors?.['required']) {
+            <p style="color: red">وارد کردن عنوان اجباری است.</p>
+          }
+          @if (responseForm.controls['title'].errors?.['minlength']) {
+            <p style="color: red">عنوان حداقل باید ۴ کاراکتر باشد.</p>
+          }
+          @if (responseForm.controls['title'].errors?.['maxlength']) {
+            <p style="color: red">عنوان حداکثر باید ۲۰ کاراکتر باشد.</p>
+          }
+        }
         <p>توضیحات پاسخ :</p>
-        <textarea formControlName="description" (click)="ondescChange()"> </textarea>
+        <textarea formControlName="description" (click)="ondescChange()" maxlength="201"> </textarea>
+        @if (responseForm.controls['description'].touched) {
+          @if (responseForm.controls['description'].errors?.['required']) {
+            <p style="color: red">وارد کردن توضیحات اجباری است.</p>
+          }
+          @if (responseForm.controls['description'].errors?.['maxlength']) {
+            <p style="color: red">توضیحات حداکثر باید ۲۰۰ کاراکتر باشد.</p>
+          }
+          @if (responseForm.controls['description'].errors?.['minlength']) {
+            <p style="color: red">توضیحات حداقل باید ۱۰ کاراکتر باشد.</p>
+          }
+        }
         <div class="slecet-container">
           <p>وضعیت:</p>
-          <select formControlName="status">
+          <select formControlName="status" (change)="onStatus()">
             <option value="open">باز</option>
             <option value="in_progress">در حال بررسی</option>
             <option value="closed">بسته شده</option>
@@ -24,4 +46,3 @@
     </div>
   </div>
 </div>
-

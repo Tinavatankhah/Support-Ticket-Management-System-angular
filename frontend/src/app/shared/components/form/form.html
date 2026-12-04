@@ -1,9 +1,32 @@
 <div style="width: 50%; margin: 10px auto">
   <form [formGroup]="ticketForm" (submit)="onSubmit()">
     <p>عنوان:</p>
-    <input formControlName="title" type="text" />
+
+    <input name="title" formControlName="title" type="text" maxlength="21" />
+    @if (ticketForm.controls['title'].touched) {
+      @if (ticketForm.controls['title'].errors?.['required']) {
+        <p style="color: red">وارد کردن عنوان اجباری است.</p>
+      }
+      @if (ticketForm.controls['title'].errors?.['minlength']) {
+        <p style="color: red">عنوان حداقل باید ۴ کاراکتر باشد.</p>
+      }
+      @if (ticketForm.controls['title'].errors?.['maxlength']) {
+        <p style="color: red">عنوان حداکثر باید ۲۰ کاراکتر باشد.</p>
+      }
+    }
     <p>توضیحات:</p>
-    <textarea formControlName="description"> </textarea>
+    <textarea name="description" formControlName="description" maxlength="201"> </textarea>
+    @if (ticketForm.controls['description'].touched) {
+      @if (ticketForm.controls['description'].errors?.['required']) {
+        <p style="color: red">وارد کردن توضیحات اجباری است.</p>
+      }
+      @if (ticketForm.controls['description'].errors?.['maxlength']) {
+        <p style="color: red">توضیحات حداکثر باید ۲۰۰ کاراکتر باشد.</p>
+      }
+      @if (ticketForm.controls['description'].errors?.['minlength']) {
+        <p style="color: red">توضیحات حداقل باید ۱۰ کاراکتر باشد.</p>
+      }
+    }
     <div class="slecet-container">
       <p>اولویت:</p>
       <select formControlName="priority">

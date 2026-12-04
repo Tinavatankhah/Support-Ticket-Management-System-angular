@@ -36,27 +36,58 @@ export class Response implements OnInit {
       });
     }
     if ((this.responseForm.value.status = 'closed')) {
-      this.responseForm.controls['title'].setValidators([Validators.required]);
-      this.responseForm.controls['description'].setValidators([Validators.required]);
+      this.responseForm.controls['title'].setValidators([
+        Validators.required,
+        Validators.maxLength(20),
+        Validators.minLength(4),
+      ]);
+      this.responseForm.controls['description'].setValidators([
+        Validators.required,
+        Validators.minLength(10),
+        Validators.maxLength(200),
+      ]);
     }
   }
   onStatus() {
-    if ((this.responseForm.value.status = 'closed')) {
-      this.responseForm.controls['title'].setValidators([Validators.required]);
-      this.responseForm.controls['description'].setValidators([Validators.required]);
+    if ((this.responseForm.controls['status'].value == 'closed')) {
+    
+      this.responseForm.controls['title'].setValidators([
+        Validators.required,
+        Validators.maxLength(20),
+        Validators.minLength(4),
+      ]);
+      this.responseForm.controls['description'].setValidators([
+        Validators.required,
+        Validators.minLength(10),
+        Validators.maxLength(200),
+      ]);
+    }
+    if (this.responseForm.controls['status'].value != 'closed') {
+      console.log('not closed');
+      this.responseForm.controls['title'].clearValidators();
+      this.responseForm.controls['description'].clearValidators();
+            // console.log(this.responseForm.controls['description'].validtor);
     }
   }
   ondescChange() {
     if (this.responseForm.value.title == '') {
       this.responseForm.get('title')?.setValue('');
-      this.responseForm.controls['title'].setValidators([Validators.required]);
+      this.responseForm.controls['title'].setValidators([
+        Validators.required,
+        Validators.maxLength(20),
+        Validators.minLength(4),
+      ]);
     }
   }
 
   ontitleChange() {
     if (this.responseForm.value.description == '') {
       this.responseForm.get('description')?.setValue('');
-      this.responseForm.controls['description'].setValidators([Validators.required]);
+      this.responseForm.controls['description'].setValidators([
+        Validators.required,
+        Validators.minLength(10),
+        Validators.maxLength(200),
+      ]);
     }
   }
 

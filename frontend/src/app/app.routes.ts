@@ -2,25 +2,32 @@ import { Routes } from '@angular/router';
 import { Login } from './features/login/login';
 import { NotFound } from './features/not-found/not-found';
 import { authGuard } from './guards/auth-guard';
-import { User } from './features/user/user';
+
 import { UserHome } from './features/user/pages/user-home/user-home';
 import { AddTicket } from './features/user/pages/add-ticket/add-ticket';
 import { EditTicket } from './features/user/pages/edit-ticket/edit-ticket';
-import { Dashboard } from './features/dashboard/dashboard';
 import { Home } from './features/dashboard/components/home/home';
 import { Response } from './features/dashboard/pages/response/response';
 import { Display } from './features/dashboard/pages/display/display';
 import { Unread } from './features/user/pages/unread/unread';
+import { authLoginGuard } from './guards/auth-login-guard';
 
 export const routes: Routes = [
   {
     path: '',
     component: Login,
+    // canActivate:[authLoginGuard]
   },
+  // {
+  //   path: '',
+  //   redirectTo: 'user/:username',
+  //   pathMatch: 'full',
+  // },
   {
     path: 'dashboard',
     canActivate: [authGuard],
-    component: Dashboard,
+    loadComponent: () => import('./features/dashboard/dashboard').then((c) => c.Dashboard),
+
     children: [
       {
         path: '',
@@ -42,7 +49,7 @@ export const routes: Routes = [
   },
   {
     path: 'user/:username',
-    component: User,
+    loadComponent: () => import('./features/user/user').then((c) => c.User),
     children: [
       {
         path: '',
@@ -59,10 +66,11 @@ export const routes: Routes = [
       {
         path: 'display/:id',
         component: Display,
-      },{
-        path:'unread',
-        component:Unread
-      }
+      },
+      {
+        path: 'unread',
+        component: Unread,
+      },
     ],
   },
   {
