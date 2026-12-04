@@ -18,12 +18,14 @@ class APIModel(BaseModel):
 
 # Users
 class UserCreate(APIModel):
+    full_name: str
     username: str
     password: str
     role: str
 
 
 class UserUpdate(APIModel):
+    full_name: Optional[str] = None
     username: Optional[str] = None
     password: Optional[str] = None
     role: Optional[str] = None
@@ -31,8 +33,16 @@ class UserUpdate(APIModel):
 
 class UserOut(APIModel):
     id: int
+    full_name: str
     username: str
     password: str
+    role: str
+
+
+class LoginUserOut(APIModel):
+    id: int
+    full_name: str
+    username: str
     role: str
 
 
@@ -42,7 +52,7 @@ class TicketCreate(APIModel):
     title: str
     description: str
     status: str = "open"
-    priority: str = "medium"
+    priority: str = "ordinary"
     is_shown: bool = True
     date: str
 
@@ -85,6 +95,7 @@ class ResponseOut(APIModel):
 class TicketOut(APIModel):
     id: int
     sender_username: str
+    sender_full_name: str
     title: str
     description: str
     status: str
@@ -92,3 +103,21 @@ class TicketOut(APIModel):
     is_shown: bool
     date: str
     response: Optional[ResponseOut] = None
+
+# ---------------- LOGIN ----------------
+
+class LoginRequest(APIModel):
+    username: str
+    password: str
+
+
+# class LoginUserOut(APIModel):
+#     id: int
+#     username: str
+#     role: str
+
+
+class TokenResponse(APIModel):
+    access_token: str
+    token_type: str
+    user: LoginUserOut

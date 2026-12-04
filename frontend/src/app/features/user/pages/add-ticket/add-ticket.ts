@@ -19,6 +19,7 @@ export class AddTicket {
   add(newData: { title: string; description: string; priority: string }) {
     const newTicket: ITicket = {
       id: Date.now() * 2,
+      senderFullName: this._httpclientbase.currentUserName(),
       senderUsername: this.userTicketService.username(),
       status: 'open',
       isShown: true,
@@ -30,7 +31,7 @@ export class AddTicket {
       .addData('http://127.0.0.1:8000/tickets', newTicket)
       .subscribe((data: any) => {
         this.userTicketService.tickets.update((t) => [...t, data]);
-        this.userTicketService.filteredTickets.update((t) => [...t, data]);        
+        this.userTicketService.filteredTickets.update((t) => [...t, data]);
       });
   }
 }

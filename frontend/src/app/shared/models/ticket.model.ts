@@ -1,5 +1,6 @@
 export interface ITicket {
   id: number;
+  senderFullName: string;
   senderUsername: string;
   title: string;
   description: string;

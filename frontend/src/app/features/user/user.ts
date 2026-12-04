@@ -9,5 +9,8 @@ import { RouterOutlet, RouterLinkWithHref, ActivatedRoute } from '@angular/route
 })
 export class User {
   activatedRoute = inject(ActivatedRoute);
-  username=this.activatedRoute.snapshot.paramMap.get('username')
+  username = this.activatedRoute.snapshot.paramMap.get('username');
+  clear() {
+    localStorage.clear();
+  }
 }

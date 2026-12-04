@@ -21,31 +21,36 @@ export class Login {
   username = '';
   password = '';
   login() {
-    this._httpClientBase.getData('http://127.0.0.1:8000/users').subscribe((data) => {
-      this.users.set(data as IUser[]);
-      this.users().map((u) => {
-        if (u.username === this.username && u.password == this.password) {
+    this._httpClientBase
+      .getLogin('http://127.0.0.1:8000/login', this.username, this.password)
+      .subscribe((data: any) => {
+        const token = data['accessToken'];
+        localStorage.setItem('token', token);
+        this._httpClientBase.currentUserName.set(data.user['fullName']);
+        if (data.user['username'] === this.username) {
           this.issuccessful.set(true);
-          if (u.role === 'employee') {
+          if (data.user['role'] === 'employee') {
             this.router.navigate([`/user/${this.username}`]);
           }
-          if (u.role === 'agent' || u.role === 'manager') {
+          if (data.user['role'] === 'agent' || data.user['role'] === 'manager') {
             this.router.navigate([`/dashboard`], {
               queryParams: {
-                role: u.role,
+                role: data.user['role'],
               },
             });
           }
         }
+
+        if (!this.issuccessful()) {
+          this.router.navigate(['/'], {
+            queryParams: {
+              issuccessful: false,
+            },
+          });
+        }
       });
-      if (!this.issuccessful()) {
-        this.router.navigate(['/'], {
-          queryParams: {
-            issuccessful: false,
-          },
-        });
-        this.issuccessful.set(false);
-      }
-    });
+    if (this.issuccessful() == null) {
+      this.issuccessful.set(false);
+    }
   }
 }

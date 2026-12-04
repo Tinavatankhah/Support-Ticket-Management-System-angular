@@ -7,4 +7,8 @@ import { RouterLink, RouterOutlet } from '@angular/router';
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css',
 })
-export class Dashboard {}
+export class Dashboard {
+  clear(){
+    localStorage.clear()
+  }
+}

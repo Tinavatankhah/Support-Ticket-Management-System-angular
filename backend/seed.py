@@ -1,14 +1,20 @@
 
-from datetime import datetime
+from datetime import datetime, timezone
+
 from database import Base, engine, SessionLocal
 import models
+
 
 # Create database tables
 Base.metadata.create_all(bind=engine)
 
 
-def sample_date(day, hour=10):
-    return datetime(2026, 11, day, hour, 30).isoformat()
+def sample_date(day, hour=10, minute=30):
+    date = datetime(
+        2026, 12, day, hour, minute,
+        tzinfo=timezone.utc
+    )
+    return str(int(date.timestamp() * 1000))
 
 
 with SessionLocal() as db:
@@ -16,25 +22,32 @@ with SessionLocal() as db:
     # ---------------- USERS ----------------
 
     sample_users = [
-        ("employee1", "employee123", "employee"),
-        ("employee2", "employee123", "employee"),
-        ("employee3", "employee123", "employee"),
-        ("agent1", "agent123", "agent"),
-        ("agent2", "agent123", "agent"),
-        ("manager1", "manager123", "manager"),
+        ("employee1", "employee123", "employee", "علی رضایی"),
+        ("employee2", "employee123", "employee", "سارا محمدی"),
+        ("employee3", "employee123", "employee", "امیر احمدی"),
+        ("employee4", "employee123", "employee", "نگار کریمی"),
+        ("employee5", "employee123", "employee", "محمد حسینی"),
+        ("employee6", "employee123", "employee", "فاطمه کاظمی"),
+        ("agent1", "agent123", "agent", "مهدی جعفری"),
+        ("agent2", "agent123", "agent", "نرگس موسوی"),
+        ("manager1", "manager123", "manager", "رضا حیدری"),
     ]
 
-    for username, password, role in sample_users:
+    for username, password, role, full_name in sample_users:
+
         user = db.query(models.User).filter(
             models.User.username == username
         ).first()
 
         if not user:
             db.add(models.User(
+                full_name=full_name,
                 username=username,
                 password=password,
                 role=role
             ))
+        else:
+            user.full_name = full_name
 
     db.commit()
 
@@ -46,76 +59,94 @@ with SessionLocal() as db:
             models.User.role == "employee"
         ).order_by(models.User.id).all()
 
-        if not employees:
-            raise Exception("No employee users found!")
+        if len(employees) < 6:
+            raise Exception("Six employee users are required!")
 
         sample_tickets = [
-            ("Computer not working",
-             "My computer suddenly shut down and won't start again.",
-             "open", "high", 25),
-
-            ("Internet connection problem",
-             "The office internet is extremely slow and disconnects frequently.",
-             "open", "medium", 25),
-
-            ("Printer not responding",
-             "The printer is connected but does not print documents.",
-             "in_progress", "low", 26),
-
-            ("Software installation request",
-             "I need Microsoft Office installed on my workstation.",
-             "open", "medium", 26),
-
-            ("Company email not working",
-             "I cannot send or receive emails using my company account.",
-             "closed", "high", 26),
-
-            ("Keyboard malfunction",
-             "Several keys on my keyboard have stopped working.",
-             "open", "low", 26),
-
-            ("Account locked",
-             "My account is locked and I cannot access the company system.",
-             "in_progress", "high", 27),
-
-            ("Monitor flickering",
-             "My monitor keeps flickering randomly.",
-             "open", "medium", 27),
-
-            ("System update failure",
-             "The latest system update fails during installation.",
-             "closed", "low", 27),
-
-            ("VPN connection failure",
-             "I cannot establish a VPN connection when working remotely.",
-             "open", "high", 28),
-
-            ("Wireless mouse problem",
-             "My wireless mouse disconnects frequently.",
-             "in_progress", "low", 28),
-
-            ("New headset request",
-             "I need a new headset for online meetings.",
-             "open", "medium", 28),
-
-            ("Application keeps crashing",
-             "The company application crashes when exporting reports.",
-             "closed", "high", 29),
-
-            ("Shared folder access",
-             "I cannot access the shared department folder.",
-             "open", "medium", 29),
-
-            ("Office phone problem",
-             "My office phone has no audio during calls.",
-             "closed", "low", 29),
+            (
+                "مشکل در ورود به سامانه",
+                "هنگام وارد کردن نام کاربری و رمز عبور، با خطای ورود ناموفق مواجه می‌شوم.",
+                "open", "urgent", 1, 9, 0
+            ),
+            (
+                "کندی اینترنت شرکت",
+                "سرعت اینترنت در ساعات کاری بسیار پایین است و اتصال مرتب قطع می‌شود.",
+                "in_progress", "ordinary", 1, 11, 0
+            ),
+            (
+                "خرابی چاپگر واحد اداری",
+                "چاپگر به رایانه متصل است اما هیچ سندی را چاپ نمی‌کند.",
+                "closed", "ordinary", 1, 14, 0
+            ),
+            (
+                "درخواست نصب نرم‌افزار",
+                "برای انجام امور روزانه به نصب نرم‌افزار آفیس روی رایانه‌ام نیاز دارم.",
+                "open", "ordinary", 2, 9, 30
+            ),
+            (
+                "مشکل در ارسال ایمیل",
+                "ایمیل‌های ارسالی از حساب سازمانی به مقصد نمی‌رسند.",
+                "closed", "urgent", 2, 12, 0
+            ),
+            (
+                "خرابی صفحه‌کلید",
+                "برخی از کلیدهای صفحه‌کلید کار نمی‌کنند و تایپ کردن دشوار شده است.",
+                "open", "ordinary", 2, 15, 0
+            ),
+            (
+                "قفل شدن حساب کاربری",
+                "حساب کاربری من قفل شده و امکان ورود به سامانه داخلی را ندارم.",
+                "in_progress", "urgent", 3, 8, 30
+            ),
+            (
+                "قطع و وصل شدن ماوس",
+                "ماوس بی‌سیم هنگام کار مرتب قطع می‌شود و دوباره اتصال برقرار می‌کند.",
+                "open", "ordinary", 3, 10, 0
+            ),
+            (
+                "خطا هنگام به‌روزرسانی سیستم",
+                "فرایند به‌روزرسانی ویندوز با خطا متوقف می‌شود.",
+                "closed", "ordinary", 3, 13, 0
+            ),
+            (
+                "مشکل اتصال به شبکه داخلی",
+                "هنگام اتصال به شبکه داخلی شرکت، دسترسی به پوشه‌های اشتراکی امکان‌پذیر نیست.",
+                "open", "urgent", 4, 9, 0
+            ),
+            (
+                "درخواست هدست جدید",
+                "برای شرکت در جلسات آنلاین به یک هدست جدید نیاز دارم.",
+                "open", "ordinary", 4, 12, 0
+            ),
+            (
+                "باز نشدن نرم‌افزار حسابداری",
+                "نرم‌افزار حسابداری پس از اجرا بسته می‌شود و امکان استفاده از آن وجود ندارد.",
+                "in_progress", "urgent", 5, 10, 0
+            ),
+            (
+                "مشکل دسترسی به پوشه مشترک",
+                "به پوشه اشتراکی واحد خود دسترسی ندارم و پیام عدم مجوز نمایش داده می‌شود.",
+                "open", "ordinary", 5, 13, 0
+            ),
+            (
+                "اختلال در تلفن داخلی",
+                "هنگام برقراری تماس از طریق تلفن داخلی، صدایی دریافت نمی‌کنم.",
+                "closed", "urgent", 6, 9, 0
+            ),
+            (
+                "کندی رایانه هنگام اجرای برنامه‌ها",
+                "هنگام اجرای چند برنامه به صورت هم‌زمان، رایانه بسیار کند می‌شود.",
+                "open", "ordinary", 6, 14, 0
+            ),
         ]
 
         created_tickets = []
 
         for index, item in enumerate(sample_tickets):
-            title, description, status, priority, day = item
 
+            title, description, status, priority, day, hour, minute = item
+
+            # Distribute tickets among all six employees
             employee = employees[index % len(employees)]
 
             ticket = models.Ticket(
@@ -125,7 +156,7 @@ with SessionLocal() as db:
                 status=status,
                 priority=priority,
                 is_shown=True,
-                date=sample_date(day, 9 + index % 8)
+                date=sample_date(day, hour, minute)
             )
 
             db.add(ticket)
@@ -137,48 +168,43 @@ with SessionLocal() as db:
 
         sample_responses = {
             0: (
-                "Computer troubleshooting",
-                "Our IT team is investigating the issue. "
-                "Please check the power cable and let us know if "
-                "the computer starts."
+                "بررسی مشکل ورود",
+                "درخواست شما دریافت شد. تیم پشتیبانی در حال بررسی مشکل ورود به سامانه است.",
+                1, 10, 0
+            ),
+            1: (
+                "پیگیری مشکل اینترنت",
+                "مشکل اتصال شبکه در حال بررسی است. نتیجه بررسی پس از تکمیل اطلاع‌رسانی خواهد شد.",
+                1, 13, 0
             ),
             2: (
-                "Printer troubleshooting",
-                "We have identified a printer connection issue. "
-                "The printer configuration is being checked."
+                "رفع مشکل چاپگر",
+                "تنظیمات اتصال چاپگر اصلاح شد و دستگاه اکنون آماده استفاده است.",
+                1, 15, 0
             ),
             4: (
-                "Email issue resolved",
-                "Your email account configuration has been corrected. "
-                "Please try sending an email again."
+                "رفع مشکل ایمیل",
+                "تنظیمات حساب ایمیل اصلاح شد. لطفاً ارسال و دریافت پیام را دوباره بررسی کنید.",
+                2, 14, 0
             ),
             6: (
-                "Account recovery",
-                "Your account access is being investigated. "
-                "We will update you shortly."
+                "بررسی حساب کاربری",
+                "درخواست بازیابی حساب شما ثبت شده و تیم پشتیبانی در حال پیگیری آن است.",
+                3, 10, 0
             ),
             8: (
-                "System update completed",
-                "The system update was successfully installed. "
-                "Your computer is now up to date."
+                "تکمیل به‌روزرسانی",
+                "مشکل به‌روزرسانی سیستم برطرف شد و نصب با موفقیت انجام شد.",
+                3, 15, 0
             ),
-            10: (
-                "Mouse replacement",
-                "Please visit the IT department to collect a replacement mouse."
-            ),
-            12: (
-                "Application issue resolved",
-                "The application error has been fixed. "
-                "Please try exporting your report again."
-            ),
-            14: (
-                "Phone issue resolved",
-                "The phone audio configuration has been corrected. "
-                "Incoming and outgoing calls are working again."
+            13: (
+                "رفع اختلال تلفن",
+                "تنظیمات تلفن داخلی اصلاح شد. لطفاً دوباره تماس برقرار کنید.",
+                4, 15, 0
             ),
         }
 
-        for index, (title, description) in sample_responses.items():
+        for index, (title, description, day, hour, minute) in sample_responses.items():
 
             ticket = created_tickets[index]
 
@@ -186,8 +212,8 @@ with SessionLocal() as db:
                 ticket_id=ticket.id,
                 title=title,
                 description=description,
-                date=sample_date(30, 10 + index % 6),
-                is_seen=(index % 2 == 0)
+                date=sample_date(day, hour, minute),
+                is_seen=False
             )
 
             db.add(response)
@@ -196,5 +222,14 @@ with SessionLocal() as db:
 
     print("Sample database data created successfully!")
     print("Users:", db.query(models.User).count())
+    print("Employees:", db.query(models.User).filter(
+        models.User.role == "employee"
+    ).count())
+    print("Agents:", db.query(models.User).filter(
+        models.User.role == "agent"
+    ).count())
+    print("Managers:", db.query(models.User).filter(
+        models.User.role == "manager"
+    ).count())
     print("Tickets:", db.query(models.Ticket).count())
     print("Responses:", db.query(models.TicketResponse).count())

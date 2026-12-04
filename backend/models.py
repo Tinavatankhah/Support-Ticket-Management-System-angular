@@ -9,6 +9,7 @@ class User(Base):
     __tablename__ = "users"
 
     id = Column(Integer, primary_key=True, index=True)
+    full_name = Column(String, nullable=False, default="")
     username = Column(String, unique=True, nullable=False)
     password = Column(String, nullable=False)
     role = Column(String, nullable=False)
@@ -28,7 +29,7 @@ class Ticket(Base):
     title = Column(String, nullable=False)
     description = Column(Text, nullable=False)
     status = Column(String, default="open")
-    priority = Column(String, default="medium")
+    priority = Column(String, default="ordinary")
     is_shown = Column(Boolean, default=True)
     date = Column(String, nullable=False, default="")
 
