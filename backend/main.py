@@ -85,37 +85,93 @@ def create_user(data: schemas.UserCreate, db: Session = Depends(get_db)):
     return user
 
 
-@app.put("/users/{user_id}", response_model=schemas.UserOut)
-def update_user(
-    user_id: int,
-    data: schemas.UserUpdate,
+
+@app.put("/tickets/{ticket_id}", response_model=schemas.TicketOut)
+def update_ticket(
+    ticket_id: int,
+    data: schemas.TicketUpdate,
     db: Session = Depends(get_db)
 ):
-    user = db.query(models.User).filter(
-        models.User.id == user_id
+    ticket = ticket_query(db).filter(
+        models.Ticket.id == ticket_id
     ).first()
 
-    if not user:
-        raise HTTPException(404, "User not found")
+    if not ticket:
+        raise HTTPException(404, "Ticket not found")
 
-    updates = data.model_dump(exclude_unset=True)
+    updates = data.model_dump(
+        exclude_unset=True,
+        exclude={"response"}
+    )
 
-    if "username" in updates:
-        duplicate = db.query(models.User).filter(
-            models.User.username == updates["username"],
-            models.User.id != user_id
+    # Update sender
+    if "sender_username" in updates:
+        username = updates.pop("sender_username")
+
+        user = db.query(models.User).filter(
+            models.User.username == username
         ).first()
 
-        if duplicate:
-            raise HTTPException(400, "Username already exists")
+        if not user:
+            raise HTTPException(404, "Sender user not found")
 
+        ticket.sender_id = user.id
+
+    # Update ticket fields
     for field, value in updates.items():
-        setattr(user, field, value)
+        setattr(ticket, field, value)
+
+    # Delete response when status becomes open
+    if data.status == "open":
+        existing_response = db.query(
+            models.TicketResponse
+        ).filter(
+            models.TicketResponse.ticket_id == ticket_id
+        ).first()
+
+        if existing_response:
+            db.delete(existing_response)
+
+    # Add or update response
+    elif data.response is not None:
+
+        response_data = data.response.model_dump(
+            exclude_unset=True,
+            exclude_none=True
+        )
+
+        existing_response = db.query(
+            models.TicketResponse
+        ).filter(
+            models.TicketResponse.ticket_id == ticket_id
+        ).first()
+
+        if existing_response:
+            for field, value in response_data.items():
+                setattr(existing_response, field, value)
+
+        else:
+            new_response = models.TicketResponse(
+                ticket_id=ticket_id,
+                **response_data
+            )
+
+            db.add(new_response)
 
     db.commit()
-    db.refresh(user)
 
-    return user
+    ticket = ticket_query(db).filter(
+        models.Ticket.id == ticket_id
+    ).first()
+
+    return ticket_output(ticket)
+
+
+
+
+
+
+
 
 
 @app.delete("/users/{user_id}")
@@ -135,9 +191,20 @@ def delete_user(user_id: int, db: Session = Depends(get_db)):
 
 # ---------------- TICKETS ----------------
 
+# Get all tickets or filter by sender username
 @app.get("/tickets", response_model=list[schemas.TicketOut])
-def get_tickets(db: Session = Depends(get_db)):
-    tickets = ticket_query(db).order_by(
+def get_tickets(
+    sender_username: str = None,
+    db: Session = Depends(get_db)
+):
+    query = ticket_query(db)
+
+    if sender_username:
+        query = query.join(models.User).filter(
+            models.User.username == sender_username
+        )
+
+    tickets = query.order_by(
         models.Ticket.id.desc()
     ).all()
 
@@ -183,45 +250,6 @@ def create_ticket(
 
     ticket = ticket_query(db).filter(
         models.Ticket.id == ticket.id
-    ).first()
-
-    return ticket_output(ticket)
-
-
-@app.put("/tickets/{ticket_id}", response_model=schemas.TicketOut)
-def update_ticket(
-    ticket_id: int,
-    data: schemas.TicketUpdate,
-    db: Session = Depends(get_db)
-):
-    ticket = db.query(models.Ticket).filter(
-        models.Ticket.id == ticket_id
-    ).first()
-
-    if not ticket:
-        raise HTTPException(404, "Ticket not found")
-
-    updates = data.model_dump(exclude_unset=True)
-
-    if "sender_username" in updates:
-        username = updates.pop("sender_username")
-
-        user = db.query(models.User).filter(
-            models.User.username == username
-        ).first()
-
-        if not user:
-            raise HTTPException(404, "Sender user not found")
-
-        ticket.sender_id = user.id
-
-    for field, value in updates.items():
-        setattr(ticket, field, value)
-
-    db.commit()
-
-    ticket = ticket_query(db).filter(
-        models.Ticket.id == ticket_id
     ).first()
 
     return ticket_output(ticket)

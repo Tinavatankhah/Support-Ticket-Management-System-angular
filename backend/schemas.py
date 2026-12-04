@@ -46,7 +46,12 @@ class TicketCreate(APIModel):
     is_shown: bool = True
     date: str
 
-
+class ResponseUpdate(APIModel):
+    title: Optional[str] = None
+    description: Optional[str] = None
+    date: Optional[str] = None
+    is_seen: Optional[bool] = None
+    
 class TicketUpdate(APIModel):
     sender_username: Optional[str] = None
     title: Optional[str] = None
@@ -55,6 +60,7 @@ class TicketUpdate(APIModel):
     priority: Optional[str] = None
     is_shown: Optional[bool] = None
     date: Optional[str] = None
+    response: Optional[ResponseUpdate] = None
 
 
 # Responses
@@ -64,11 +70,7 @@ class ResponseCreate(APIModel):
     date: str
 
 
-class ResponseUpdate(APIModel):
-    title: Optional[str] = None
-    description: Optional[str] = None
-    date: Optional[str] = None
-    is_seen: Optional[bool] = None
+
 
 
 class ResponseOut(APIModel):
