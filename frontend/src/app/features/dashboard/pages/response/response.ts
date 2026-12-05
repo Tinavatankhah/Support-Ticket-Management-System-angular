@@ -20,8 +20,8 @@ export class Response implements OnInit {
   activatedRoute = inject(ActivatedRoute);
   id = Number(this.activatedRoute.snapshot.paramMap.get('id'));
   responseForm = this.fb.group({
-    title: [''],
-    description: [''],
+    title: ['', [Validators.required, Validators.maxLength(20), Validators.minLength(4)]],
+    description: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(200)]],
     status: ['in_progress', [Validators.required]],
   });
 
@@ -35,22 +35,25 @@ export class Response implements OnInit {
         status: this?.oldData[0]?.status,
       });
     }
-    if ((this.responseForm.value.status = 'closed')) {
-      this.responseForm.controls['title'].setValidators([
-        Validators.required,
-        Validators.maxLength(20),
-        Validators.minLength(4),
-      ]);
-      this.responseForm.controls['description'].setValidators([
-        Validators.required,
-        Validators.minLength(10),
-        Validators.maxLength(200),
-      ]);
-    }
+    this.onStatus();
   }
   onStatus() {
-    if ((this.responseForm.controls['status'].value == 'closed')) {
-    
+    if (this.responseForm.controls['status'].value != 'closed') {
+      if (
+        this.responseForm.controls.description.value == '' &&
+        this.responseForm.controls.title.value == ''
+      ) {
+        this.responseForm.controls['title'].clearValidators();
+        this.responseForm.controls['description'].clearValidators();
+      }
+      if (
+        this.responseForm.controls.description.value != '' ||
+        this.responseForm.controls.title.value != ''
+      ) {
+        this.ondescChange();
+        this.ontitleChange();
+      }
+    } else {
       this.responseForm.controls['title'].setValidators([
         Validators.required,
         Validators.maxLength(20),
@@ -62,12 +65,9 @@ export class Response implements OnInit {
         Validators.maxLength(200),
       ]);
     }
-    if (this.responseForm.controls['status'].value != 'closed') {
-      console.log('not closed');
-      this.responseForm.controls['title'].clearValidators();
-      this.responseForm.controls['description'].clearValidators();
-            // console.log(this.responseForm.controls['description'].validtor);
-    }
+
+    this.responseForm.controls['title'].updateValueAndValidity();
+    this.responseForm.controls['description'].updateValueAndValidity();
   }
   ondescChange() {
     if (this.responseForm.value.title == '') {
@@ -92,54 +92,59 @@ export class Response implements OnInit {
   }
 
   onSubmit() {
-    if (this.responseForm.value.status == 'open' && this.oldData[0].response) {
-      console.log('hello');
-      this.newData.set({
-        ...this.oldData[0],
-        response: undefined,
-        status: this.responseForm.value.status,
-      });
-    }
-    if (this.responseForm.value.status == 'in_progress') {
-      if (
-        this.responseForm.value.description == '' &&
-        this.responseForm.value.title == '' &&
-        this.oldData[0].response
-      )
+    if (this.responseForm.valid) {
+              console.log(this.responseForm.value.status)
+      if (this.responseForm.value.status == 'open') {
+
         this.newData.set({
           ...this.oldData[0],
-          response: { ...this.oldData[0]?.response, title: '', description: '' },
+          response: undefined,
           status: this.responseForm.value.status,
         });
+      }
+      if (this.responseForm.value.status == 'in_progress') {
+        if (this.responseForm.value.description == '' && this.responseForm.value.title == '')
+          if (this.oldData[0].response) {
+            this.newData.set({
+              ...this.oldData[0],
+              response: undefined,
+              status: this.responseForm.value.status,
+            });
+          } else {
+            this.newData.set({
+              ...this.oldData[0],
+              response: undefined,
+              status: this.responseForm.value.status,
+            });
+          }
+      }
+      if (this.responseForm.value.title && this.responseForm.value.description) {
+        this.newData.set({
+          ...this.oldData[0],
+          status: 'closed',
+          response: {
+            id: Date.now() * 12,
+            title: this.responseForm.value.title,
+            description: this.responseForm.value.description,
+            date: String(Date.now()),
+            isSeen: false,
+          },
+        });
+      }
+      console.log(this.newData());
+      this._htttpclientbase
+        .updataData(`http://127.0.0.1:8000/tickets/${this.id}`, this.newData())
+        .subscribe((data: any) => {
+          if (this.id != null) {
+            this._htttpclientbase.AllTickets.update((tickets) =>
+              tickets.map((t) => (t.id == this.id ? data : t)),
+            );
+            this._htttpclientbase.adllFilteredTicket.update((tickets) =>
+              tickets.map((t) => (t.id == this.id ? data : t)),
+            );
+          }
+          this.location.back();
+        });
     }
-    if (this.responseForm.value.title && this.responseForm.value.description) {
-      this.newData.set({
-        ...this.oldData[0],
-        status: 'closed',
-        response: {
-          id: Date.now() * 12,
-          title: this.responseForm.value.title,
-          description: this.responseForm.value.description,
-          date: String(Date.now()),
-          isSeen: false,
-        },
-      });
-    }
-
-    console.log(this.newData());
-    this._htttpclientbase
-      .updataData(`http://127.0.0.1:8000/tickets/${this.id}`, this.newData())
-      .subscribe((data: any) => {
-        console.log(data);
-        if (this.id != null) {
-          this._htttpclientbase.AllTickets.update((tickets) =>
-            tickets.map((t) => (t.id == this.id ? data : t)),
-          );
-          this._htttpclientbase.adllFilteredTicket.update((tickets) =>
-            tickets.map((t) => (t.id == this.id ? data : t)),
-          );
-        }
-        this.location.back();
-      });
   }
 }

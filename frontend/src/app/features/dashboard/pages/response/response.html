@@ -6,7 +6,7 @@
     <div style="width: 50%; margin: 10px auto">
       <form [formGroup]="responseForm" (submit)="onSubmit()">
         <p>عنوان پاسخ:</p>
-        <input formControlName="title" type="text" (click)="ontitleChange()" maxlength="21" />
+        <input formControlName="title" type="text" (input)="ontitleChange()" (input)="onStatus()" maxlength="21" />
         @if (responseForm.controls['title'].touched) {
           @if (responseForm.controls['title'].errors?.['required']) {
             <p style="color: red">وارد کردن عنوان اجباری است.</p>
@@ -19,7 +19,7 @@
           }
         }
         <p>توضیحات پاسخ :</p>
-        <textarea formControlName="description" (click)="ondescChange()" maxlength="201"> </textarea>
+        <textarea formControlName="description" (input)="ondescChange()" (input)="onStatus()" maxlength="201"> </textarea>
         @if (responseForm.controls['description'].touched) {
           @if (responseForm.controls['description'].errors?.['required']) {
             <p style="color: red">وارد کردن توضیحات اجباری است.</p>
