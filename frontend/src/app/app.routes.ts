@@ -10,6 +10,7 @@ import { Home } from './features/dashboard/components/home/home';
 import { Response } from './features/dashboard/pages/response/response';
 import { Display } from './features/dashboard/pages/display/display';
 import { Unread } from './features/user/pages/unread/unread';
+import { editAuthGuard } from './guards/edit-auth-guard';
 
 export const routes: Routes = [
   {
@@ -34,6 +35,7 @@ export const routes: Routes = [
       {
         path: 'editTicket/:id',
         component: Response,
+        canActivate:[editAuthGuard]
       },
       {
         path: 'display/:id',
