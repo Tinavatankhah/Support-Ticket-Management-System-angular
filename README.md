@@ -33,7 +33,8 @@
 - پاسخ‌گویی به درخواست‌ها
 - امکان تغییر وضعیت درخواست‌ها
 - عدم امکان ویرایش یا حذف درخواست‌های ثبت‌شده
-  <img width="1914" height="967" alt="image" src="https://github.com/user-attachments/assets/4d3833f6-5f29-4aa3-8335-7bb8222d163c" />
+<img width="1912" height="961" alt="image" src="https://github.com/user-attachments/assets/ae5d7a95-8542-49fe-b83d-3e9afb18e7d9" />
+
 
 ## داشبورد مدیر پشتیبانی 
 -  مشاهده نمای کلی درخواست‌های پشتیبانی
