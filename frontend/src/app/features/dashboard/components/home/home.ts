@@ -22,6 +22,7 @@ export class Home implements OnInit {
   open: number = 0;
   in_progress: number = 0;
   closed: number = 0;
+  all:number=0;
   ngOnInit(): void {
     this._httpClientBase.getData('http://127.0.0.1:8000/tickets').subscribe((data: any) => {
       this.tickets.set(data);
@@ -29,6 +30,7 @@ export class Home implements OnInit {
       this.open = this.tickets().filter((t) => t.status == 'open').length;
       this.in_progress = this.tickets().filter((t) => t.status == 'in_progress').length;
       this.closed = this.tickets().filter((t) => t.status == 'closed').length;
+      this.all=this.tickets().length;
     });
   }
 }

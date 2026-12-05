@@ -29,7 +29,6 @@ export class Form implements OnInit {
     });
   }
   onSubmit() {
-    console.log(this.oldValue?.title ? this.oldValue?.title : '');
     this.NewTicketValue.emit(this.ticketForm.value);
     this.location.back();
   }

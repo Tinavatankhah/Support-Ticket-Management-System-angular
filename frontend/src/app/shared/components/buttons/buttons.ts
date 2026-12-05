@@ -14,7 +14,7 @@ import { UserTicketService } from '../../../features/user/services/user-ticket-s
 })
 export class Buttons {
   @Input() ticket!: ITicket;
-private _userTicketService=inject(UserTicketService)
+  private _userTicketService = inject(UserTicketService);
   activatedRoute = inject(ActivatedRoute);
   private _httpClientBase = inject(HttpClientBase);
   username = this._userTicketService.username();
@@ -24,15 +24,14 @@ private _userTicketService=inject(UserTicketService)
 
   filteredTicket =
     this.role == null
-      ?this._userTicketService.filteredTickets
+      ? this._userTicketService.filteredTickets
       : this._httpClientBase.adllFilteredTicket;
   onDelete() {
     this._httpClientBase
       .deleteData(`http://127.0.0.1:8000/tickets/${this.ticket.id}`)
       .subscribe((data: any) => {
         this.allTickets.set(this.allTickets().filter((t) => t.id != this.ticket.id));
-        this.filteredTicket.set( this.filteredTicket().filter((t) => t.id != this.ticket.id));
-        console.log( this.filteredTicket().filter((t) => t.id != data.id))
+        this.filteredTicket.set(this.filteredTicket().filter((t) => t.id != this.ticket.id));
       });
   }
 }

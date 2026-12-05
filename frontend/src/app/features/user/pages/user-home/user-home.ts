@@ -20,9 +20,7 @@ export class UserHome implements OnInit {
   totalUnseenResponse = computed(
     () => this.userTicketService.tickets().filter((t) => t.response?.isSeen == false).length,
   );
-  show() {
-    console.log(this.totalUnseenResponse());
-  }
+
   ngOnInit(): void {
     this._httpClientBase
       .getData(`http://127.0.0.1:8000/tickets?sender_username=${this.username}`)

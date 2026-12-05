@@ -10,19 +10,13 @@ import { Home } from './features/dashboard/components/home/home';
 import { Response } from './features/dashboard/pages/response/response';
 import { Display } from './features/dashboard/pages/display/display';
 import { Unread } from './features/user/pages/unread/unread';
-import { authLoginGuard } from './guards/auth-login-guard';
 
 export const routes: Routes = [
   {
     path: '',
     component: Login,
-    // canActivate:[authLoginGuard]
   },
-  // {
-  //   path: '',
-  //   redirectTo: 'user/:username',
-  //   pathMatch: 'full',
-  // },
+
   {
     path: 'dashboard',
     canActivate: [authGuard],
