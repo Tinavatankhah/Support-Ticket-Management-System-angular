@@ -18,12 +18,11 @@
         <td>{{ index + 1 }}</td>
         <td>
           <a
-            [routerLink]="[
-              `${role == null ? '/user' : '/dashboard'}`,
-              role == null ? username : {},
-              'display',
-              ticket.id,
-            ]"
+            [routerLink]="
+              role == null
+                ? ['/user', username, 'display', ticket.id]
+                : ['/dashboard', 'display', ticket.id]
+            "
             [queryParams]="{ role: role }"
             >{{ ticket.title }}</a
           >

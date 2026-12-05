@@ -26,6 +26,7 @@ export class Login {
       .subscribe((data: any) => {
         const token = data['accessToken'];
         localStorage.setItem('token', token);
+        localStorage.setItem('username',data.user['username'])
         this._httpClientBase.currentUserName.set(data.user['fullName']);
         if (data.user['username'] === this.username) {
           this.issuccessful.set(true);

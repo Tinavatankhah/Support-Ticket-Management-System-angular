@@ -3,23 +3,23 @@
   <div class="container">
     <div class="card">
       <p>همه تیکت ها</p>
-      <p>{{ all }}</p>
+      <p>{{ all() }}</p>
     </div>
     <div class="card">
       <p>تیکت های بسته شده</p>
-      <p>{{ closed }}</p>
+      <p>{{ closed() }}</p>
     </div>
     <div class="card">
       <p>تیکت های درحال بررسی</p>
       <p>
-        {{ in_progress }}
+        {{ in_progress() }}
       </p>
     </div>
     <div class="card">
       <p>تیکت های باز</p>
 
       <p>
-        {{ open }}
+        {{ open() }}
       </p>
     </div>
   </div>

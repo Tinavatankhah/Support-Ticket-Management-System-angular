@@ -25,6 +25,7 @@ export class UserHome implements OnInit {
     this._httpClientBase
       .getData(`http://127.0.0.1:8000/tickets?sender_username=${this.username}`)
       .subscribe((data: any) => {
+        localStorage.setItem('data', JSON.stringify(data));
         this.userTicketService.tickets.set(data);
         this.userTicketService.filteredTickets.set(data);
       });

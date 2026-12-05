@@ -5,7 +5,9 @@ import { ITicket } from '../../../shared/models/ticket.model';
   providedIn: 'root',
 })
 export class UserTicketService {
-  tickets=signal<ITicket[]>([])
-  username=signal("")
-  filteredTickets=signal<ITicket[]>([])
+  data = localStorage.getItem('data');
+  tickets = signal<ITicket[]>(this.data ? JSON.parse(this.data) : []);
+  storedUsername=localStorage.getItem('username')
+  username = signal<string>(this.storedUsername?this.storedUsername:"");
+  filteredTickets = signal<ITicket[]>([]);
 }

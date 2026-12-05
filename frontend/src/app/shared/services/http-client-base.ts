@@ -1,16 +1,21 @@
 import { HttpClient } from '@angular/common/http';
-import { inject, Injectable, signal } from '@angular/core';
+import { effect, inject, Injectable, signal } from '@angular/core';
 import { ITicket } from '../models/ticket.model';
-import { catchError, pipe, throwError } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
 })
 export class HttpClientBase {
   private _httpClient = inject(HttpClient);
-  AllTickets = signal<ITicket[]>([]);
+  data = localStorage.getItem('data');
+  AllTickets = signal<ITicket[]>(this.data ? JSON.parse(this.data) : []);
   adllFilteredTicket = signal<ITicket[]>([]);
-  currentUserName=signal<string>("")
+  currentUserName = signal<string>('');
+  constructor() {
+    effect(() => {
+      localStorage.setItem('data', JSON.stringify(this.AllTickets()));
+    });
+  }
   getLogin(url: string, username: string, password: string) {
     return this._httpClient.post(url, { username, password });
   }

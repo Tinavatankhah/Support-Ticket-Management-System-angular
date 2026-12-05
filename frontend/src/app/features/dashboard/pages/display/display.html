@@ -1,6 +1,8 @@
-<h1>جزئیات تیکت</h1>
-<app-show-ticket [ticket]="ticket"></app-show-ticket>
-<hr style="width: 70%;color: #3e3e3e;">
-@if(ticket.response != undefined){
-<app-show-ticket [ticket]="ticket.response"></app-show-ticket>
+@if (ticket() !== undefined) {
+  <h1>جزئیات تیکت</h1>
+  <app-show-ticket [ticket]="ticket()!"></app-show-ticket>
+  <hr style="width: 70%; color: #3e3e3e" />
+  @if (ticket()?.response != undefined) {
+    <app-show-ticket [ticket]="ticket()?.response!"></app-show-ticket>
+  }
 }
